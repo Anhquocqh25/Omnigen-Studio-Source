@@ -11,3 +11,4 @@ resources/ffmpeg/win/*.exe
 backups/
 *-screen-check*.png
 omnigen-screen-check.png
+.tools/
