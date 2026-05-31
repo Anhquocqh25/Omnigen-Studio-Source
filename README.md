@@ -1,101 +1,46 @@
-# OmniGen Studio Desktop App
+# OmniGen Studio
 
-This repository contains a React frontend, a Node.js backend, and an Electron desktop shell.
-The backend acts as a local proxy for Google Cloud Vertex AI calls.
+## Tải App
 
-This project is intended for demonstration and prototyping purposes only.
-It is not intended for use in a production environment.
+Tải file cài đặt Windows tại trang Releases:
 
-## Prerequisites
+[Download OmniGen Studio EXE](https://github.com/Anhquocqh25/Omnigen-Studio/releases/latest)
 
-To run this application locally, you need:
-
-* **Google Cloud SDK / gcloud CLI**
-* **Application Default Credentials**
-
-```bash
-gcloud init
-gcloud auth application-default login
-```
-
-* **Node.js and npm**
-
-## Project Structure
-
-* `frontend/`: React/Vite frontend application code.
-* `backend/`: Node.js/Express server code for proxying Vertex AI requests.
-* `electron/`: Electron desktop app entrypoint.
-
-## Included Tools
-
-The desktop app includes:
-
-* Text generation
-* Image generation
-* Video generation
-
-Image editing and live audio have been removed from this local desktop build.
-Each included tool provides a model select box in its header.
-
-## Backend Environment Variables
-
-The `backend/.env.local` file contains:
-
-* `API_BACKEND_HOST`
-* `API_BACKEND_PORT`
-* `API_PAYLOAD_MAX_SIZE`
-* `GOOGLE_CLOUD_LOCATION`
-* `GOOGLE_CLOUD_PROJECT`
-* `PROXY_HEADER`
-
-## Running Locally
-
-```bash
-npm install
-npm run dev
-```
-
-## Building The Windows EXE
-
-```bash
-npm run dist
-```
-
-The generated update artifacts are written to:
+File cần tải:
 
 ```text
-dist-desktop-final/
-  OmniGen-Studio-Setup-0.1.0.exe
-  OmniGen-Studio-Setup-0.1.0.exe.blockmap
-  latest.yml
+OmniGen-Studio-Setup-0.1.1.exe
 ```
 
-Keep all three files when uploading a GitHub Release. `latest.yml` and the
-`.blockmap` file are required for Electron auto-update.
+## Cài Đặt
 
-## GitHub Releases Auto-Update
+1. Tải file `OmniGen-Studio-Setup-0.1.1.exe`.
+2. Mở file vừa tải.
+3. Nếu Windows hiện cảnh báo bảo mật, chọn **More info** rồi chọn **Run anyway**.
+4. Chọn thư mục cài đặt và bấm **Install**.
+5. Mở **OmniGen Studio** sau khi cài xong.
 
-The app is configured to read updates from:
+## Mở App Bằng Key
+
+Khi mở app lần đầu, màn hình nhập key sẽ xuất hiện.
+
+Nhập app key được cấp để vào ứng dụng. Bên dưới ô nhập key trong app có nút liên hệ Telegram để lấy key free:
+
+[Liên hệ Telegram @Anhquocqh25](https://t.me/Anhquocqh25)
+
+## Sử Dụng Nhanh
+
+1. Mở tab **Configuration**.
+2. Nhập Google Cloud Project ID, location, API key hoặc đăng nhập Google Cloud OAuth nếu cần.
+3. Dùng tab **Image** để tạo ảnh.
+4. Dùng tab **Video** để tạo video.
+5. Dùng tab **Builder** để chạy Workflow Editor.
+6. Dùng tab **Library** để xem lại ảnh/video đã tạo và tải xuống.
+
+## Cập Nhật App
+
+Khi có bản mới, mở **Configuration** trong app rồi bấm:
 
 ```text
-https://github.com/Anhquocqh25/Omnigen-Studio/releases
-```
-
-To publish a new update:
-
-1. Create a GitHub repository named `omnigen-studio`.
-2. Push this project to the repository.
-3. Increase `version` in `package.json`, for example `0.1.0` to `0.1.1`.
-4. Create and push a matching tag:
-
-```bash
-git tag v0.1.1
-git push origin main --tags
-```
-
-The GitHub Actions release workflow builds the Windows installer and uploads
-the release assets automatically. You can also publish from this PC with:
-
-```bash
-npm run dist:publish
+Check update -> Download update -> Restart to install
 ```

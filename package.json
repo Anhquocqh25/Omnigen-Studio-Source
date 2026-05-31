@@ -1,6 +1,6 @@
 {
   "name": "omnigen-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local desktop app for Vertex AI text, image, and video generation.",
   "author": "Local",
   "private": true,

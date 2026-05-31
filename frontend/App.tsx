@@ -6,7 +6,9 @@ import { ImageTool } from './components/ImageTool.tsx';
 import { SettingsPage } from './components/SettingsPage.tsx';
 import { VideoTool } from './components/VideoTool.tsx';
 import { LibraryPage } from './components/LibraryPage.tsx';
+import { AccessGate } from './components/AccessGate.tsx';
 import { WorkflowPage } from './features/workflow/WorkflowPage.tsx';
+import { ACCESS_UNLOCK_STORAGE_KEY } from './config/accessControl.ts';
 import { ToolType, AppTab } from './types.ts';
 
 const APP_SESSION_KEY = 'omnigen.sessionTabs.v1';
@@ -55,6 +57,7 @@ function loadSession() {
 }
 
 const App: React.FC = () => {
+  const [isUnlocked, setIsUnlocked] = useState(() => localStorage.getItem(ACCESS_UNLOCK_STORAGE_KEY) === 'true');
   const [tabs, setTabs] = useState<AppTab[]>(() => loadSession().tabs);
   const [activeTabId, setActiveTabId] = useState<string | null>(() => loadSession().activeTabId);
 
@@ -84,6 +87,15 @@ const App: React.FC = () => {
       setActiveTabId(newTabs.length > 0 ? newTabs[newTabs.length - 1].id : null);
     }
   };
+
+  const unlockApp = () => {
+    localStorage.setItem(ACCESS_UNLOCK_STORAGE_KEY, 'true');
+    setIsUnlocked(true);
+  };
+
+  if (!isUnlocked) {
+    return <AccessGate onUnlock={unlockApp} />;
+  }
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-950">
