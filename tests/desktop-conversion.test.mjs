@@ -34,7 +34,7 @@ assert.ok(rootPackage.build?.win);
 assert.ok(rootPackage.dependencies['electron-updater']);
 assert.equal(rootPackage.build?.publish?.[0]?.provider, 'github');
 assert.equal(rootPackage.build?.publish?.[0]?.owner, 'Anhquocqh25');
-assert.equal(rootPackage.build?.publish?.[0]?.repo, 'omnigen-studio');
+assert.equal(rootPackage.build?.publish?.[0]?.repo, 'Omnigen-Studio');
 assert.match(JSON.stringify(rootPackage.build?.extraResources || []), /resources\/ffmpeg\/win/);
 
 assert.match(app, /TextTool/);

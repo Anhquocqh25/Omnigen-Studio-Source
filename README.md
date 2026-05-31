@@ -78,7 +78,7 @@ Keep all three files when uploading a GitHub Release. `latest.yml` and the
 The app is configured to read updates from:
 
 ```text
-https://github.com/Anhquocqh25/omnigen-studio/releases
+https://github.com/Anhquocqh25/Omnigen-Studio/releases
 ```
 
 To publish a new update:
