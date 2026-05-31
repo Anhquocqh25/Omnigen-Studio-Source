@@ -1,0 +1,80 @@
+{
+  "name": "omnigen-studio",
+  "version": "0.1.0",
+  "description": "Local desktop app for Vertex AI text, image, and video generation.",
+  "author": "Local",
+  "private": true,
+  "main": "electron/main.cjs",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "test": "node tests/desktop-conversion.test.mjs",
+    "dev-frontend": "npm run dev --prefix frontend",
+    "dev-backend": "npm run dev --prefix backend",
+    "dev:web": "concurrently \"npm run dev-frontend\" \"npm run dev-backend\"",
+    "dev:desktop": "concurrently -k \"npm run dev-backend\" \"npm run dev-frontend\" \"wait-on tcp:5000 http://localhost:5173 && electron .\"",
+    "dev": "npm run dev:desktop",
+    "build:frontend": "npm run build --prefix frontend",
+    "pack": "npm run build:frontend && electron-builder --dir",
+    "dist": "npm run build:frontend && electron-builder --win nsis",
+    "dist:publish": "npm run build:frontend && electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "electron-updater": "^6.8.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.5.0",
+    "google-auth-library": "^10.5.0",
+    "node-fetch": "^3.3.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "electron": "^42.3.0",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.local.omnigenstudio",
+    "productName": "OmniGen Studio",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Anhquocqh25",
+        "repo": "omnigen-studio",
+        "releaseType": "release"
+      }
+    ],
+    "directories": {
+      "output": "dist-desktop-final"
+    },
+    "files": [
+      "electron/**/*",
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/ffmpeg/win",
+        "to": "ffmpeg/win",
+        "filter": [
+          "*.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "OmniGen-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

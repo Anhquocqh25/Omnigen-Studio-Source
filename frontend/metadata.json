@@ -1,0 +1,7 @@
+{
+  "name": "OmniGen Studio",
+  "description": "A unified multimedia creation suite powered by Gemini API, featuring text, image, video generation, and live audio interaction.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

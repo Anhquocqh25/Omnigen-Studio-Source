@@ -1,0 +1,329 @@
+.workflow-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 18px 18px, rgba(148, 163, 184, 0.08), transparent 22px),
+    linear-gradient(135deg, #020617 0%, #050816 45%, #070312 100%);
+}
+
+.workflow-canvas .react-flow__renderer,
+.workflow-canvas .react-flow__pane,
+.workflow-canvas .react-flow__viewport {
+  min-height: 100%;
+}
+
+.workflow-canvas .react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.workflow-canvas .react-flow__connection-path {
+  stroke: #22d3ee;
+  stroke-width: 2;
+}
+
+.workflow-edge-delete {
+  position: absolute;
+  pointer-events: all;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid rgba(71, 85, 105, 0.95);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #cbd5e1;
+  opacity: 0.78;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+  transition:
+    opacity 120ms ease,
+    background 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.workflow-edge-delete:hover,
+.workflow-edge-delete.is-selected {
+  border-color: rgba(248, 113, 113, 0.72);
+  background: rgba(127, 29, 29, 0.92);
+  color: #fecaca;
+  opacity: 1;
+}
+
+.workflow-canvas .react-flow__controls-button {
+  background: #020617;
+  border-bottom-color: #334155;
+  color: #cbd5e1;
+}
+
+.workflow-canvas .react-flow__controls-button:hover {
+  background: #1e293b;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.375rem;
+  background: #1e293b;
+  padding: 0.5rem 0.65rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+.toolbar-btn:hover {
+  background: #334155;
+  color: #fff;
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  color: #cbd5e1;
+}
+
+.context-menu-item:hover {
+  background: #1e293b;
+}
+
+.workflow-port-handle {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+  min-width: 0.95rem !important;
+  min-height: 0.95rem !important;
+  z-index: 20;
+  cursor: crosshair;
+}
+
+.workflow-port-label {
+  display: none;
+}
+
+.workflow-image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  height: 8rem;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+
+.workflow-image-preview {
+  width: 100%;
+  height: 7.75rem;
+  max-height: 7.75rem;
+  border: 1px solid #1e293b;
+  border-radius: 0.375rem;
+  object-fit: cover;
+  display: block;
+}
+
+.workflow-image-preview-button {
+  position: relative;
+  width: 100%;
+  height: 7.75rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  text-align: left;
+}
+
+.workflow-image-preview-placeholder {
+  grid-column: 1 / -1;
+  height: 7.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #334155;
+  border-radius: 0.375rem;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.workflow-image-action-row {
+  height: 2.35rem;
+  margin-top: 0.75rem;
+  visibility: hidden;
+}
+
+.workflow-image-action-row.is-visible {
+  visibility: visible;
+}
+
+.workflow-image-action-row button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.workflow-node-status-line {
+  height: 1.25rem;
+  min-width: 0;
+}
+
+.workflow-image-preview-button:hover .workflow-image-preview {
+  filter: brightness(0.82);
+}
+
+.workflow-video-preview-shell {
+  position: relative;
+  cursor: zoom-in;
+  outline: none;
+}
+
+.workflow-video-preview-shell:focus-visible {
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.65);
+}
+
+.workflow-video-preview {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 12rem;
+  background: #000;
+  object-fit: contain;
+}
+
+.workflow-media-open-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.78);
+  padding: 0.35rem 0.65rem;
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.workflow-image-preview-button:hover .workflow-media-open-hint,
+.workflow-video-preview-shell:hover .workflow-media-open-hint,
+.workflow-video-preview-shell:focus-visible .workflow-media-open-hint {
+  opacity: 1;
+}
+
+.workflow-image-download-badge {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  background: rgba(2, 6, 23, 0.86);
+  padding: 0.25rem 0.45rem;
+  color: #cffafe;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.workflow-run-panel {
+  width: 19rem;
+  flex: 0 0 19rem;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border-left: 1px solid #1e293b;
+  background: rgba(2, 6, 23, 0.96);
+}
+
+.workflow-media-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.workflow-media-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.workflow-media-modal-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(92vw, 72rem);
+  max-height: 92vh;
+  min-height: 20rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(71, 85, 105, 0.88);
+  border-radius: 0.85rem;
+  background: #020617;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+}
+
+.workflow-media-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.92);
+  background: rgba(15, 23, 42, 0.96);
+  padding: 0.75rem 0.9rem;
+}
+
+.workflow-media-modal-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.workflow-media-modal-image,
+.workflow-media-modal-video {
+  max-width: 100%;
+  max-height: calc(92vh - 6rem);
+  border-radius: 0.5rem;
+  background: #000;
+  object-fit: contain;
+}
+
+.workflow-media-modal-action,
+.workflow-media-modal-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(71, 85, 105, 0.88);
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.92);
+  color: #cbd5e1;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.workflow-media-modal-action {
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.workflow-media-modal-icon-btn {
+  width: 2.05rem;
+  height: 2.05rem;
+}
+
+.workflow-media-modal-action:hover,
+.workflow-media-modal-icon-btn:hover {
+  border-color: rgba(34, 211, 238, 0.62);
+  background: rgba(14, 116, 144, 0.22);
+  color: #f8fafc;
+}

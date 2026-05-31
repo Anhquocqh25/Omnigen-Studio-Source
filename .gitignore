@@ -1,0 +1,13 @@
+node_modules/
+frontend/dist/
+dist-desktop-final/
+*.log
+.env
+.env.*
+backend/.env.local
+*.tmp
+*.zip
+resources/ffmpeg/win/*.exe
+backups/
+*-screen-check*.png
+omnigen-screen-check.png
